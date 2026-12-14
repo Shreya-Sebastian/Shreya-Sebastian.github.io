@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08142e">
-<meta name="description" content="Smart home sensor data that survives network outages: local buffering, chunked resynchronisation and a message queue, tested under failures and load.">
+<meta name="description" content="Smart home sensor data that is not lost in a network outage: local buffering, chunked resynchronisation and a message queue, tested under failures and load.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shreya Sebastian">
 <meta property="og:title" content="Fault-tolerant sensor ingestion | Shreya Sebastian">
-<meta property="og:description" content="Smart home sensor data that survives network outages: local buffering, chunked resynchronisation and a message queue, tested under failures and load.">
+<meta property="og:description" content="Smart home sensor data that is not lost in a network outage: local buffering, chunked resynchronisation and a message queue, tested under failures and load.">
 <meta property="og:image" content="https://shreya-sebastian.github.io/img/share-card.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -40,7 +40,7 @@
     <a class="crumb" href="/projects/">← All projects</a>
     <p class="eyebrow">Software Architecture · TU Delft</p>
     <h1>Fault-tolerant sensor ingestion</h1>
-    <p class="summary">Smart home sensor data that survives network outages: local buffering, chunked resynchronisation and a message queue, tested under failures and load.</p>
+    <p class="summary">Smart home sensor data that is not lost in a network outage: local buffering, chunked resynchronisation and a message queue, tested under failures and load.</p>
     
     
     
@@ -65,7 +65,7 @@
 <pre>sensor (buffer) -> HTTP batch -> ingestion service (validate) -> durable queue -> consumer (ack)</pre>
 <ul>
 <li><b>Ingestion service.</b> A stateless FastAPI REST endpoint that accepts a batch of readings, validates each against a Pydantic schema (reading identifier, sensor identifier, type, value and timestamp) and publishes it to RabbitMQ as a persistent message. It returns 503 when the broker is unreachable, so the sensor treats a broker outage like a network outage, and exposes a health endpoint.</li>
-<li><b>Message queue.</b> A durable RabbitMQ queue with persistent messages decouples ingestion from processing, absorbs bursts and survives broker restarts.</li>
+<li><b>Message queue.</b> A durable RabbitMQ queue with persistent messages decouples ingestion from processing, absorbs bursts and holds its messages through a broker restart.</li>
 <li><b>Consumer.</b> Takes one message at a time (a prefetch of one, for fair dispatch) and acknowledges it only after processing, reconnecting automatically when the broker is lost.</li>
 <li><b>Sensors.</b> Simulated sensors generate a reading every one to two seconds and implement store-and-forward with a persistent local buffer.</li>
 </ul>
@@ -85,7 +85,7 @@
 
 <h2>Buffering and resynchronisation</h2>
 <h3>Store-and-forward</h3>
-<p>Each sensor keeps its backlog as an in-memory queue mirrored to an append-only log file, so the buffer also survives a restart of the sensor and is reloaded on start. When a send fails, through a connection error, a timeout or a server error such as a 503, the sensor marks itself offline and appends the reading to its buffer. While offline, every new reading is buffered rather than sent.</p>
+<p>Each sensor keeps its backlog as an in-memory queue mirrored to an append-only log file, so the buffer is kept if the sensor restarts, then reloaded on start. When a send fails, through a connection error, a timeout or a server error such as a 503, the sensor marks itself offline and appends the reading to its buffer. While offline, every new reading is buffered rather than sent.</p>
 <h3>Chunked resynchronisation</h3>
 <p>Once the connection is back, the sensor drains the backlog oldest first in chunks of 25 readings. On each cycle it sends one chunk, removes those items and rewrites the buffer file only after the server has accepted them, and then sends the current reading, so the backlog drains alongside live data rather than delaying it. A failed chunk leaves the buffer untouched and in order, the sensor returns to offline mode, and the new reading is appended to the end, so nothing is lost or reordered.</p>
 <p>Chunking keeps a sensor that has been offline for a long time from overloading the server, spreads the load when many sensors reconnect at once, and limits a failure partway through to retrying the remaining chunks rather than the whole backlog. Every reading carries its own UUID, assigned by the sensor when it is generated.</p>
