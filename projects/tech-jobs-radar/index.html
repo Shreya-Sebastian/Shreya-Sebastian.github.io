@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
 <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
-<link rel="stylesheet" href="/assets/style.css?v=6eb7174a">
+<link rel="stylesheet" href="/assets/style.css?v=7b34597f">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
 <div class="container p-layout">
   <article class="prose">
 
-<div class="callout tldr"><p class="tldr-label">Summary</p><ul><li>Tech Jobs Radar is a live job search site that I <strong>designed and run</strong>, listing tech, software, data and IT vacancies in the Netherlands read directly from employers' own career sites.</li><li>Redis queue workers crawl applicant tracking system APIs and schema.org <code>JobPosting</code> pages, and a pipeline normalises, deduplicates, classifies and extracts each posting into a <strong>typed Pydantic schema stored in Postgres and served by FastAPI</strong>.</li><li>Extraction is <strong>gated in CI against a golden set of 46 postings</strong> (the build fails below 0.70 on the mean of nine field accuracies and skills F1), and the site's filters are scored on 200 held-out live postings with 95% confidence intervals.</li><li>Production runs on <strong>k3s on AWS EC2 within a 2 GB memory budget</strong>, deployed with <strong>Helm, Terraform, GitHub Actions and Flux</strong> in a GitOps workflow.</li></ul></div>
+<div class="callout tldr"><p class="tldr-label">Summary</p><ul><li>Tech Jobs Radar is a live job search site that I <strong>designed and run</strong>, listing tech, software, data and IT vacancies in the Netherlands read directly from employers' own career sites.</li><li>Redis queue workers crawl applicant tracking system APIs and schema.org <code>JobPosting</code> pages, and a pipeline normalises, deduplicates, classifies and extracts each posting into a <strong>typed Pydantic schema stored in Postgres and served by FastAPI</strong>.</li><li>Extraction is <strong>gated in CI against a golden set of 46 postings</strong> (the build fails below 0.70 on the mean of nine field accuracies and skills F1), and the site's filters are scored on 200 held-out live postings with 95% confidence intervals.</li><li>Production first ran on <strong>k3s on AWS EC2 within a 2 GB memory budget</strong>, deployed with <strong>Helm, Terraform and Flux</strong> in a GitOps workflow. It now runs as <strong>Docker containers on a server I host myself</strong>, reached through a Cloudflare Tunnel that leaves no inbound ports open.</li></ul></div>
 
 <h2>Overview</h2>
 <p>Tech Jobs Radar is a live job search site for tech, software, data and IT vacancies in the Netherlands, collected directly from employers' own career sites. Each posting is classified as tech or non-tech and annotated with structured fields: role family, skills, seniority, experience, degree, salary range, posting language, whether Dutch is required, visa sponsorship, remote policy and, for internships, whether university enrolment is required. Every listing links back to the employer's original page, and optional accounts keep a profile and saved jobs across devices.</p>
@@ -70,7 +70,7 @@
 
 <h3>Crawl scheduling</h3>
 <p>Crawl frequency adapts to each source's recent yield of Dutch postings, and sources that keep failing are disabled. Rate limits are counted per host in Redis, so all workers draw on one budget, and boards on a shared multi-tenant platform share one limit because such platforms rate-limit by IP. robots.txt is matched with longest-rule precedence, as major search engines apply it, rather than the first-match behaviour of Python's standard parser, which would read "disallow everything, allow /careers" as a ban on the careers pages.</p>
-<p>Periodic jobs are queued by a scheduler thread inside the worker rather than as Kubernetes CronJobs, which start a fresh process for every run and would strain the memory budget. They take priority over crawls and run one at a time in a forked child process that frees its memory on exit. Each time slot is claimed in Redis with an atomic set-if-absent, so several workers never queue the same run twice.</p>
+<p>Periodic jobs are queued by a scheduler thread inside the worker rather than as Kubernetes CronJobs, which start a fresh process for every run and would have strained the memory budget. They take priority over crawls and run one at a time in a forked child process that frees its memory on exit. Each time slot is claimed in Redis with an atomic set-if-absent, so several workers never queue the same run twice.</p>
 
 <h3>Lifecycle</h3>
 <p>Each posting is normalised into canonical fields, including a city, a duplicate key from employer, title and city, and a content hash. Classification and extraction run only when a posting is new or its hash changes, which keeps re-crawls cheap. Contact details are removed from posting text before storage. Postings that disappear from a board are closed, with two guards: if a board that had at least ten postings suddenly returns fewer than half as many, the response is treated as partial and nothing is closed, and an employer's expiry date is ignored for a source when more than 80% of its dated postings appear expired, since the field is then a template value.</p>
@@ -94,14 +94,15 @@
 <p>A second gate measures the site's filters on 500 live postings sampled across sources, languages and levels, split into 300 for tuning the rules and 200 held out for scoring only. Each filter is measured as it is used, with 95% confidence intervals, and for filters that hide or show postings the costly error is reported separately: for "English, no Dutch required", the share of shown jobs that need no Dutch. Since tech role classification is heavily imbalanced, with some rare categories, scores are tracked per field rather than as a single number.</p>
 
 <h2>Deployment</h2>
-<p>Production runs on k3s on a single AWS EC2 instance within a 2 GB memory budget, packaged as a Helm chart, with the AWS resources defined in Terraform. GitHub Actions runs the tests and evaluation gates on every push and builds an image tagged with the commit. Flux then deploys the release from Git in a GitOps workflow and rolls it back if the new pods do not become ready. Prometheus collects metrics, an alert fires when crawl volume drops, and the database is backed up to S3 nightly.</p>
+<p>The site runs as Docker containers on a server I host myself. Postgres, Redis, the web application and the crawl workers each have their own container on an isolated network, built from source at deploy time. Public traffic arrives through a Cloudflare Tunnel, so no inbound port is open on the machine. Each container drops all Linux capabilities, runs without the ability to gain privileges, under caps on its process count as well as its CPU share. The test suite plus both evaluation gates run on every deploy, which stops if either gate fails. The workers expose Prometheus metrics.</p>
+<p>It was built for the cloud first: k3s on a single AWS EC2 instance within a 2 GB memory budget, packaged as a Helm chart, with the AWS resources defined in Terraform. CI ran the tests and evaluation gates on every push, then built an image tagged with the commit. Flux deployed the release from Git in a GitOps workflow, rolling it back if the new pods never became ready. Prometheus collected metrics, an alert fired when crawl volume dropped, with the database backed up to S3 nightly.</p>
 
 <h2>Data and terms</h2>
 <p>Only public job board APIs and careers pages are read. LinkedIn, Indeed and Glassdoor are excluded, as their terms prohibit automated access, as are aggregators and sites that block the crawler.</p>
 
   </article>
   <aside class="p-side">
-    <dl><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>Live at techjobsradar.nl, in Dutch and English</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, SQLAlchemy, Alembic, Postgres, Redis and RQ, Docker, Helm, k3s, Terraform, GitHub Actions, Prometheus</dd></div></dl>
+    <dl><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>Live at techjobsradar.nl, in Dutch and English</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, SQLAlchemy, Alembic, Postgres, Redis and RQ, Docker Compose, Cloudflare Tunnel; previously k3s, Helm, Flux, Terraform on AWS</dd></div></dl>
     <div class="actions"><a class="btn primary small" href="https://techjobsradar.nl">Visit site ↗</a></div>
   </aside>
 </div>
