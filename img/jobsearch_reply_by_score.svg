@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="Horizontal bar chart of outcomes by fit score. Applications scored as a top fit, 75 or above, 25 of them, replied 48% of the time and reached a conversation 20% of the time. More attainable applications, under 75, 11 of them, replied 91% of the time and reached a conversation 45% of the time.">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .title { font-size:19px; font-weight:700; fill:#0a1530; }
+      .sub { font-size:13px; fill:#55627a; }
+      .legtxt { font-size:12.5px; fill:#3a4660; }
+      .axis { stroke:#c3cbdb; stroke-width:1.5; }
+      .grid { stroke:#e7ebf4; stroke-width:1; }
+      .tick { font-size:12.5px; fill:#55627a; }
+      .cat { font-size:14.5px; font-weight:600; fill:#0a1530; }
+      .nn { font-size:11.5px; fill:#8a94a8; }
+      .val { font-size:14px; font-weight:700; }
+      .cap { font-size:11.5px; fill:#8a94a8; }
+      .bRep { fill:#5426b0; }
+      .bConv { fill:#aab3c7; }
+      .vRep { fill:#5426b0; }
+      .vConv { fill:#5b6b86; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="410" rx="16" fill="#ffffff"/>
+
+  <text class="title" x="40" y="30">The roles I fitted best replied the least</text>
+  <text class="sub" x="40" y="50">Applications split by the fit score my own tool gave the listing. 36 scored applications.</text>
+
+  <!-- legend -->
+  <rect class="bRep" x="40" y="66" width="14" height="14" rx="2"/>
+  <text class="legtxt" x="60" y="77">Replied at all</text>
+  <rect class="bConv" x="170" y="66" width="14" height="14" rx="2"/>
+  <text class="legtxt" x="190" y="77">Reached a first conversation</text>
+
+  <!-- gridlines -->
+  <g>
+    <line class="grid" x1="300" y1="104" x2="300" y2="318"/>
+    <line class="grid" x1="420" y1="104" x2="420" y2="318"/>
+    <line class="grid" x1="540" y1="104" x2="540" y2="318"/>
+    <line class="grid" x1="660" y1="104" x2="660" y2="318"/>
+  </g>
+
+  <!-- axes -->
+  <line class="axis" x1="180" y1="104" x2="180" y2="318"/>
+  <line class="axis" x1="180" y1="318" x2="668" y2="318"/>
+  <text class="tick" x="180" y="338" text-anchor="middle">0%</text>
+  <text class="tick" x="300" y="338" text-anchor="middle">25%</text>
+  <text class="tick" x="420" y="338" text-anchor="middle">50%</text>
+  <text class="tick" x="540" y="338" text-anchor="middle">75%</text>
+  <text class="tick" x="660" y="338" text-anchor="middle">100%</text>
+
+  <!-- group 1: top fit -->
+  <rect class="bRep"  x="180" y="118" width="230.4" height="30" rx="2"/>
+  <rect class="bConv" x="180" y="156" width="96" height="30" rx="2"/>
+  <text class="val vRep"  x="420" y="138">48%</text>
+  <text class="val vConv" x="286" y="176">20%</text>
+  <text class="cat" x="168" y="148" text-anchor="end">Top fit (75+)</text>
+  <text class="nn"  x="168" y="166" text-anchor="end">25 applications</text>
+
+  <!-- group 2: more attainable -->
+  <rect class="bRep"  x="180" y="228" width="436.8" height="30" rx="2"/>
+  <rect class="bConv" x="180" y="266" width="216" height="30" rx="2"/>
+  <text class="val vRep"  x="626" y="248">91%</text>
+  <text class="val vConv" x="406" y="286">45%</text>
+  <text class="cat" x="168" y="258" text-anchor="end">More attainable (&#60;75)</text>
+  <text class="nn"  x="168" y="276" text-anchor="end">11 applications</text>
+
+  <text class="cap" x="40" y="372">The group that never replied scored higher than the group that did (medians 86 against 76).</text>
+  <text class="cap" x="40" y="390">The gap is unlikely to be chance: Mann-Whitney U test, p = 0.02.</text>
+</svg>

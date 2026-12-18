@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="Discovered process map of 97 job journeys. Interested, visited by 65 cases, leads to dismissed for 32 cases after a median of 4 days, and to applied for 22 cases after 1 day. Applied, 24 cases, leads to interview for 4 cases and to rejected for 8. Interview, 9 cases, leads to rejected for 4 cases after 12 days. Rejected was visited by 44 cases and dismissed by 32.">
+  <defs>
+    <marker id="pm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5426b0"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .title { font-size:19px; font-weight:700; fill:#0a1530; }
+      .sub { font-size:13px; fill:#55627a; }
+      .cap { font-size:11.5px; fill:#8a94a8; }
+      .box { fill:#f3eefc; stroke:#cbbcf0; stroke-width:1.5; }
+      .term { fill:#f7f9fc; stroke:#c3cbdb; stroke-width:1.5; }
+      .n { font-size:15px; font-weight:600; fill:#0a1530; }
+      .c { font-size:12.5px; fill:#55627a; }
+      .e { stroke:#5426b0; fill:none; opacity:.85; }
+      .ct { font-size:12.5px; font-weight:700; fill:#5426b0; }
+      .dt { font-size:11.5px; fill:#8a94a8; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="410" rx="16" fill="#ffffff"/>
+
+  <text class="title" x="40" y="30">How an application actually moves</text>
+  <text class="sub" x="40" y="50">Discovered from the event log of 97 job journeys in my own search.</text>
+
+  <!-- edges, drawn before the boxes so they tuck behind them -->
+  <path class="e" style="stroke-width:6"   d="M99 236 C 200 338, 400 344, 556 322" marker-end="url(#pm-ah)"/>
+  <path class="e" style="stroke-width:5"   d="M158 208 H218" marker-end="url(#pm-ah)"/>
+  <path class="e" style="stroke-width:2.2" d="M328 208 H390" marker-end="url(#pm-ah)"/>
+  <path class="e" style="stroke-width:3"   d="M276 180 C 330 132, 440 112, 570 126" marker-end="url(#pm-ah)"/>
+  <path class="e" style="stroke-width:2.5" d="M99 180 C 180 86, 420 72, 572 106" marker-end="url(#pm-ah)"/>
+  <path class="e" style="stroke-width:2.2" d="M506 192 C 532 176, 552 156, 570 144" marker-end="url(#pm-ah)"/>
+
+  <!-- nodes -->
+  <rect class="box"  x="40"  y="180" width="118" height="56" rx="12"/>
+  <text class="n" x="99" y="204" text-anchor="middle">interested</text>
+  <text class="c" x="99" y="223" text-anchor="middle">65 cases</text>
+
+  <rect class="box"  x="224" y="180" width="104" height="56" rx="12"/>
+  <text class="n" x="276" y="204" text-anchor="middle">applied</text>
+  <text class="c" x="276" y="223" text-anchor="middle">24 cases</text>
+
+  <rect class="box"  x="396" y="180" width="110" height="56" rx="12"/>
+  <text class="n" x="451" y="204" text-anchor="middle">interview</text>
+  <text class="c" x="451" y="223" text-anchor="middle">9 cases</text>
+
+  <rect class="term" x="574" y="108" width="106" height="56" rx="12"/>
+  <text class="n" x="627" y="132" text-anchor="middle">rejected</text>
+  <text class="c" x="627" y="151" text-anchor="middle">44 cases</text>
+
+  <rect class="term" x="562" y="292" width="118" height="56" rx="12"/>
+  <text class="n" x="621" y="316" text-anchor="middle">dismissed</text>
+  <text class="c" x="621" y="335" text-anchor="middle">32 cases</text>
+
+  <!-- edge labels -->
+  <text class="ct" x="300" y="294" text-anchor="middle">32</text>
+  <text class="dt" x="330" y="294" text-anchor="middle">~4d</text>
+
+  <text class="ct" x="182" y="199" text-anchor="middle">22</text>
+  <text class="dt" x="189" y="231" text-anchor="middle">~1d</text>
+
+  <text class="ct" x="352" y="199" text-anchor="middle">4</text>
+  <text class="dt" x="361" y="231" text-anchor="middle">~3d</text>
+
+  <text class="ct" x="392" y="108" text-anchor="middle">8</text>
+  <text class="dt" x="415" y="108" text-anchor="middle">~1d</text>
+
+  <text class="ct" x="238" y="82" text-anchor="middle">5</text>
+  <text class="dt" x="261" y="82" text-anchor="middle">~6d</text>
+
+  <text class="ct" x="528" y="198" text-anchor="middle">4</text>
+  <text class="dt" x="553" y="198" text-anchor="middle">~12d</text>
+
+  <text class="cap" x="40" y="378">Thickness is how often one step followed another; ~Nd is the median days between them.</text>
+  <text class="cap" x="40" y="394">63 of the 97 journeys start at &#8216;interested&#8217;; the other 34 start later, where a mailbox backfill supplied the first event.</text>
+</svg>
