@@ -56,7 +56,7 @@
 
 <div class="callout tldr"><p class="tldr-label">Summary</p><ul><li>A browser-based augmented reality demo that recognises five hand gestures from the webcam and renders a matching particle effect that follows the hand.</li><li><strong>MediaPipe Hands</strong> provides 21 hand landmarks per frame, geometric rules classify the gesture, and a five-frame majority vote with a 300 ms hold suppresses flicker.</li><li>Each effect is a separate particle system on a Canvas 2D overlay (emission with damping, orbital motion, recursive midpoint displacement, gravity, procedural snowflakes), anchored to the palm and scaled by hand size so it stays consistent at any distance from the camera.</li><li>It runs in <strong>real time in plain JavaScript</strong> with no build step, using a frame-rate independent update with a capped time step.</li></ul></div>
 
-<h2>Overview</h2>
+<h2>What it does</h2>
 <p>A browser-based augmented reality demo driven by the webcam. MediaPipe Hands tracks 21 landmarks on one hand in real time, a rule-based recogniser classifies the gesture from their geometry, and a particle effect is rendered on a canvas overlay that follows the hand. It is written in plain JavaScript with Canvas 2D rendering.</p>
 <div class="table-wrap"><table>
 <tr><th>Gesture</th><th>Effect</th></tr>

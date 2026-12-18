@@ -51,17 +51,22 @@
 
 <div class="callout tldr"><p class="tldr-label">Summary</p><ul><li>A <strong>PySpark pipeline on Databricks</strong> over real online-retail transactions: feature engineering from each customer's purchase history, <strong>k-means customer segmentation</strong>, and per-category purchase-propensity models.</li><li>Evaluated with a <strong>rolling time split</strong>, training on earlier months and testing on later ones, so the scores reflect future performance rather than leakage from a random split.</li><li>Gradient-boosted trees raised a category's <strong>average precision from 0.50 to 0.69</strong> over the baseline.</li><li>Experiments tracked with MLflow, and the pipeline was also run once on <strong>Azure Databricks</strong> with the infrastructure provisioned by <strong>Terraform</strong>.</li></ul></div>
 
-<h2>Overview</h2>
-<p>This project predicts, from a customer's past behaviour, how likely they are to buy within a product category in the coming period. On an imbalanced retail dataset, where most customers do not buy any given category, I treated it as a ranking problem and measured average precision rather than accuracy, which would be misleading when the positive class is rare.</p>
+<h2>Ranking, not predicting</h2>
+<p>Which customers should a retailer contact about a given product category next month? On an imbalanced retail dataset, where most customers buy nothing in any given category, predicting a yes or no is the wrong shape of answer. I treated it as a ranking problem instead, then measured average precision rather than accuracy, which flatters any model that simply predicts nobody buys.</p>
 
 <h2>Data and features</h2>
 <p>The input is a set of real online-retail transactions. From each customer's purchase history I built features summarising their recent and overall activity, aggregated at scale with Spark so the same pipeline runs on the full dataset rather than a sample. Customers were grouped with <b>k-means segmentation</b> to describe the main behavioural segments in the data.</p>
 
-<h2>Modelling and evaluation</h2>
-<p>Per-category propensity models were trained to rank customers by their likelihood to buy. The key choice was the <b>evaluation protocol</b>: a rolling time split that trains on earlier months and tests on later ones, which mirrors how the model would be used in practice and avoids the optimism of a random train and test split on time-ordered data. Against the baseline, <b>gradient-boosted trees raised a category's average precision from 0.50 to 0.69</b>. Runs and metrics were logged with MLflow.</p>
+<h2>Testing on future months</h2>
+<p>Per-category propensity models were trained to rank customers by their likelihood to buy. The choice that mattered most was not the model but the <b>evaluation protocol</b>: a rolling time split that trains on earlier months, then tests on later ones. A random split of time-ordered data lets the model see the future it is being asked to predict, which inflates every score that follows. Runs and metrics were logged with MLflow.</p>
+<p>The comparison is against a baseline worth beating, namely a rule that ranks customers by how often they have ordered before. Past volume is a genuinely strong signal, so a model that cannot beat it has earned nothing.</p>
 
-<h2>Infrastructure</h2>
-<p>The pipeline was developed on Databricks and also run once on <b>Azure Databricks</b>, with the cloud resources defined in <b>Terraform</b> so the environment could be created and torn down reproducibly rather than clicked together by hand.</p>
+<h2>Running it on a cluster</h2>
+<p>The pipeline was developed on Databricks, then run once on <b>Azure Databricks</b> with the cloud resources defined in <b>Terraform</b>, so the environment could be created and torn down reproducibly rather than clicked together by hand.</p>
+
+<h2>What the ranking is worth</h2>
+<p>The measure that matters is how many buyers you reach by contacting only the top of the list. In the top-ranked tenth, boosted trees find <b>1.9 times as many buyers as random targeting</b> for any purchase, rising to <b>3.0 times for bags</b>, the rarest of the three targets. On that category average precision rose from <b>0.50 to 0.69</b>.</p>
+<p>The caveat sits in the same chart. Against the order-count rule the model gains very little on common targets, moving the top-tenth lift for any purchase only from 1.84 to 1.93. It earns its place on the rare categories, where how often someone has ordered says little about whether they want one specific thing. A retailer whose categories are all frequent would get most of this from the rule by itself.</p>
 
   </article>
   <aside class="p-side">
