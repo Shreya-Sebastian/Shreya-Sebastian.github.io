@@ -16,9 +16,9 @@
 <title>Projects | Shreya Sebastian</title>
 <link rel="canonical" href="https://shreyasebastian.com/projects/">
 <meta property="og:url" content="https://shreyasebastian.com/projects/">
-<link rel="icon" href="/favicon.svg?v=5f0501af" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico?v=6c1ea5db" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=cd11d9cd">
+<link rel="icon" href="/favicon.svg?v=e1f963f4" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=4aed8233" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=a6ca4aba">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -61,6 +61,16 @@
     <h3><a href="/projects/job-search-analytics/">Process mining my own job search</a></h3>
     <p>Eight months of my own job search, modelled as an event log then mined as a process. dbt and DuckDB build the tables under 16 tests, PM4Py discovers how an application really moves, plus a <strong>quality gate recomputes every number in the write-up</strong> so the prose cannot drift from the data. The tested headline: the roles I fitted best <strong>replied the least</strong>.</p>
     <ul class="tags"><li>Python</li><li>dbt</li><li>DuckDB</li><li>PM4Py</li><li>Delta Lake</li></ul>
+    <span class="more-link" aria-hidden="true">Read more →</span>
+  </div>
+</article>
+<article class="card" data-kind="ml">
+  <div class="thumb fig"><img src="/img/propensity_auc_ladder.svg" width="720" height="410" alt="Bar chart of AUC on the 2010 test months: logistic regression 0.613, LightGBM unconstrained 0.632, LightGBM with one direction 0.640, LightGBM factor-grouped 0.656, two-line rule baseline 0.666" loading="lazy"></div>
+  <div class="card-body">
+    <span class="kicker">Personal project · pre-registered study</span>
+    <h3><a href="/projects/domain-structured-propensity/">Propensity models with reasons you can check</a></h3>
+    <p>What does it cost to make a gradient-boosted model follow a reasoning model written in advance? Constraining each tree to a single factor <strong>cost no measurable accuracy</strong> on public bank data, while making every reason depend only on its own facts. Hypotheses were committed before the test months were scored once, then 47 design decisions were audited afterwards.</p>
+    <ul class="tags"><li>Python</li><li>LightGBM</li><li>InterpretML</li><li>Interpretability</li><li>pytest</li></ul>
     <span class="more-link" aria-hidden="true">Read more →</span>
   </div>
 </article>

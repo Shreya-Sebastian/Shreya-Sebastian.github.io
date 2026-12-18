@@ -16,9 +16,9 @@
 <title>Home Lab | Shreya Sebastian</title>
 <link rel="canonical" href="https://shreyasebastian.com/projects/homelab/">
 <meta property="og:url" content="https://shreyasebastian.com/projects/homelab/">
-<link rel="icon" href="/favicon.svg?v=5f0501af" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico?v=6c1ea5db" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=cd11d9cd">
+<link rel="icon" href="/favicon.svg?v=e1f963f4" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=4aed8233" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=a6ca4aba">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -40,7 +40,7 @@
     <a class="crumb" href="/projects/">← All projects</a>
     <p class="eyebrow">Personal project · in daily use</p>
     <h1>Home Lab</h1>
-    <p class="summary">A platform of more than ten small web apps I built for my own daily use (cooking, language learning, fitness, reading), each applying a language model to a specific job and running on a self-hosted home server that my partner and I run together.</p>
+    <p class="summary">A platform of more than ten small web apps I built for my own daily use (cooking, language learning, fitness, reading), each applying a language model to a specific job, running on a self-hosted home server that my partner and I run together.</p>
 
     <figure class="p-figure"><img src="/img/platform_dashboard.png" width="1920" height="648" alt="The platform's dashboard: a dark, rose-toned grid of app tiles grouped into Media, Get new media, Wellbeing, Kitchen, Discover, Organiser and Development. Each tile shows an app icon, name and a one-line description, all reached through one sign-on."></figure>
 
@@ -53,9 +53,9 @@
 
 <h2>Overview</h2>
 <figure><img src="/img/homelab_architecture.svg" width="1200" height="620" loading="lazy" alt="Architecture diagram: a phone reaches a Caddy reverse proxy with Authelia single sign-on, which routes to a set of FastAPI app containers; the apps share a local language-model server (Ollama), optional hosted model APIs and per-app data volumes; a GitOps delivery lane shows a push to main triggering CI, a Docker build and an automatic deploy with a health check."><figcaption>How it fits together: one sign-on in front, FastAPI apps behind, a shared local model server, and a push-to-deploy lane.</figcaption></figure>
-<p>This is the software I run for myself, outside my studies and job applications. Over time it has grown into a small platform on one home server: a kitchen assistant that tracks a pantry and suggests meals from what is in it, a Dutch speaking-practice tutor, a recommender for local deals, a daily job-search agent, a voice-first notebook, health and fitness trackers, and a notification router that ties them together. Each is a separate app, but they share one login, one design language and one set of back-end services.</p>
-<p>I treat it as a place to build and operate real systems end to end. It is software I depend on every day, so it has to stay up, keep my data safe and run cheaply on a single machine.</p>
-<p>The server and the deployment setup are shared with my collaborator <a href="https://github.com/giralfe">Ralph Warrand</a>, and a few of the apps and shared services are built together. The rest are my own.</p>
+<p>This is the software I run for myself, outside coursework plus job applications. Over time it has grown into a small platform on one home server: a kitchen assistant that tracks a pantry then suggests meals from what is in it, a Dutch speaking-practice tutor, a recommender for local deals, a daily job-search agent, a voice-first notebook, health plus fitness trackers, with a notification router tying them together. Each is a separate app, but they share one login, one design language and one set of back-end services.</p>
+<p>It doubles as a place to build and operate real systems end to end. It is software I depend on every day, so it has to stay up, keep my data safe then run cheaply on a single machine.</p>
+<p>The server plus the deployment setup are shared with my collaborator <a href="https://github.com/giralfe">Ralph Warrand</a>, who co-builds a few of the apps and shared services. The rest are my own.</p>
 
 <h2>The apps</h2>
 <ul>
@@ -79,8 +79,8 @@
 <li><b>State and secrets.</b> Each app keeps its data in a volume that persists across deploys; secrets live in environment files on the host and are never committed. Scheduled jobs run on a timer, and health is watched with push notifications when something goes down.</li>
 </ul>
 
-<h2>What I take from it</h2>
-<p>Running this has taught me the parts of the job that a notebook does not: containerising and deploying services, keeping them observable and recoverable, working within a tight memory and cost budget, and making deliberate choices about which tasks suit a language model and which are better done in code. It is also simply useful: I reach for these apps every day.</p>
+<h2>What it teaches</h2>
+<p>Running this covers the parts of the job that a notebook does not: containerising then deploying services, keeping them observable plus recoverable, working within a tight memory budget, making deliberate choices about which tasks suit a language model rather than plain code. It is also simply useful: these apps get reached for every day.</p>
 
   </article>
   <aside class="p-side">

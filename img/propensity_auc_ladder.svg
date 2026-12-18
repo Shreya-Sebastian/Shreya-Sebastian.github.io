@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="Horizontal bar chart of AUC on the 2010 test months. Logistic regression 0.613, LightGBM unconstrained 0.632, LightGBM with one direction 0.640, LightGBM factor-grouped 0.656, and a two-line rule baseline 0.666. Random is 0.50.">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .title { font-size:19px; font-weight:700; fill:#0a1530; }
+      .sub { font-size:13px; fill:#55627a; }
+      .axis { stroke:#c3cbdb; stroke-width:1.5; }
+      .grid { stroke:#e7ebf4; stroke-width:1; }
+      .tick { font-size:12.5px; fill:#55627a; }
+      .cat { font-size:13.5px; fill:#0a1530; }
+      .catb { font-size:13.5px; font-weight:700; fill:#0a1530; }
+      .val { font-size:13.5px; font-weight:700; fill:#5b6b86; }
+      .valb { font-size:13.5px; font-weight:700; fill:#5426b0; }
+      .valr { font-size:13.5px; font-weight:700; fill:#7a6aa6; }
+      .cap { font-size:11.5px; fill:#8a94a8; }
+      .b { fill:#aab3c7; }
+      .bs { fill:#5426b0; }
+      .br { fill:#7a6aa6; }
+      .rnd { font-size:11.5px; fill:#8a94a8; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="410" rx="16" fill="#ffffff"/>
+
+  <text class="title" x="40" y="30">Following the reasoning model cost no accuracy</text>
+  <text class="sub" x="40" y="50">AUC on the 2010 test months, 2,058 clients, scored once after the hypotheses were committed.</text>
+
+  <!-- gridlines -->
+  <line class="grid" x1="352.5" y1="96" x2="352.5" y2="334"/>
+  <line class="grid" x1="455" y1="96" x2="455" y2="334"/>
+  <line class="grid" x1="557.5" y1="96" x2="557.5" y2="334"/>
+  <line class="grid" x1="660" y1="96" x2="660" y2="334"/>
+
+  <!-- axis -->
+  <line class="axis" x1="250" y1="96" x2="250" y2="334"/>
+  <line class="axis" x1="250" y1="334" x2="668" y2="334"/>
+  <text class="tick" x="250" y="354" text-anchor="middle">0.50</text>
+  <text class="tick" x="352.5" y="354" text-anchor="middle">0.55</text>
+  <text class="tick" x="455" y="354" text-anchor="middle">0.60</text>
+  <text class="tick" x="557.5" y="354" text-anchor="middle">0.65</text>
+  <text class="tick" x="660" y="354" text-anchor="middle">0.70</text>
+
+  <!-- bars -->
+  <rect class="b"  x="250" y="106" width="231.6" height="28" rx="2"/>
+  <text class="cat" x="240" y="125" text-anchor="end">Logistic regression</text>
+  <text class="val" x="490" y="125">0.613</text>
+
+  <rect class="b"  x="250" y="150" width="270.6" height="28" rx="2"/>
+  <text class="cat" x="240" y="169" text-anchor="end">LightGBM, unconstrained</text>
+  <text class="val" x="529" y="169">0.632</text>
+
+  <rect class="b"  x="250" y="194" width="287" height="28" rx="2"/>
+  <text class="cat" x="240" y="213" text-anchor="end">LightGBM, one direction</text>
+  <text class="val" x="545" y="213">0.640</text>
+
+  <rect class="bs" x="250" y="238" width="319.8" height="28" rx="2"/>
+  <text class="catb" x="240" y="257" text-anchor="end">LightGBM, factor-grouped</text>
+  <text class="valb" x="578" y="257">0.656</text>
+
+  <rect class="br" x="250" y="282" width="340.3" height="28" rx="2"/>
+  <text class="cat" x="240" y="296" text-anchor="end">Two-line rule</text>
+  <text class="cap" x="240" y="312" text-anchor="end">the baseline to beat</text>
+  <text class="valr" x="599" y="301">0.666</text>
+
+  <text class="cap" x="40" y="376">An AUC of 0.50 is random. Factor grouping gained 0.024 over the unconstrained model, interval +0.003 to +0.045.</text>
+  <text class="cap" x="40" y="392">The rule is &#8216;previous success first, then most recent contact&#8217;, which matched the best model.</text>
+</svg>

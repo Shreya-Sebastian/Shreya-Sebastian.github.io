@@ -16,9 +16,9 @@
 <title>Process mining my own job search | Shreya Sebastian</title>
 <link rel="canonical" href="https://shreyasebastian.com/projects/job-search-analytics/">
 <meta property="og:url" content="https://shreyasebastian.com/projects/job-search-analytics/">
-<link rel="icon" href="/favicon.svg?v=5f0501af" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico?v=6c1ea5db" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=cd11d9cd">
+<link rel="icon" href="/favicon.svg?v=e1f963f4" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=4aed8233" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=a6ca4aba">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -40,7 +40,7 @@
     <a class="crumb" href="/projects/">← All projects</a>
     <p class="eyebrow">Personal project</p>
     <h1>Process mining my own job search</h1>
-    <p class="summary">I had eight months of my own job search sitting in a database, so I treated it as a process to be mined rather than a list to be counted. A modelled event log, a discovered process map, then findings I could test.</p>
+    <p class="summary">Eight months of my own job search sat in a database, so it became a process to be mined rather than a list to be counted. A modelled event log, a discovered process map, then findings that could be tested.</p>
 
     <figure class="p-figure fig"><img src="/img/jobsearch_process_map.svg" width="720" height="410" alt="Discovered process map of 97 job journeys. Interested, 65 cases, leads to dismissed for 32 cases after a median of 4 days, and to applied for 22 cases after 1 day. Applied, 24 cases, leads to interview for 4 cases and rejected for 8. Interview, 9 cases, leads to rejected for 4 cases after 12 days." loading="lazy"><figcaption>The process discovered from the event log, not drawn by hand. The widest path leaves before an application is ever sent.</figcaption></figure>
 
@@ -49,30 +49,30 @@
 <div class="container p-layout">
   <article class="prose">
 
-<div class="callout tldr"><p class="tldr-label">Summary</p><ul><li>A <strong>dbt and DuckDB pipeline</strong> turns a raw export into an event log plus two fact tables, with <strong>16 data tests</strong> on every build.</li><li><strong>Process mining with PM4Py</strong> discovers how an application really moves, where conformance checking flags <strong>7 of 97 journeys</strong> as out of order.</li><li>The tested headline: the roles scored as my best fit <strong>replied least, 48% against 91%</strong> (Mann-Whitney p = 0.02).</li><li>A <strong>quality gate</strong> recomputes every number quoted in the write-up from the tables, so the prose cannot drift from the data.</li></ul></div>
+<div class="callout tldr"><p class="tldr-label">Summary</p><ul><li>A <strong>dbt and DuckDB pipeline</strong> turns a raw export into an event log plus two fact tables, with <strong>16 data tests</strong> on every build.</li><li><strong>Process mining with PM4Py</strong> discovers how an application really moves, where conformance checking flags <strong>7 of 97 journeys</strong> as out of order.</li><li>The tested headline: the roles scored as the best fit <strong>replied least, 48% against 91%</strong> (Mann-Whitney p = 0.02).</li><li>A <strong>quality gate</strong> recomputes every number quoted in the write-up from the tables, so the prose cannot drift from the data.</li></ul></div>
 
 <h2>Why this project</h2>
-<p>I built a tool that crawls job sources then scores each listing against my own requirements, so it accumulated a detailed record of what I had seen, applied to and heard back from. Counting that record is easy. The harder question is what the sequence of events says about which applications actually go somewhere, which is a process question rather than a reporting one.</p>
-<p>It is one person's search, so the samples are small. I treat the results as directions with evidence behind them, never as laws, plus I state the sample size next to every claim.</p>
+<p>A tool built to crawl job sources then score each listing against my own requirements had accumulated a detailed record of what was seen, applied to and heard back from. Counting that record is easy. The harder question is what the sequence of events says about which applications actually go somewhere, which is a process question rather than a reporting one.</p>
+<p>It is one person's search, so the samples are small. The results are directions with evidence behind them, never laws, so the sample size sits next to every claim.</p>
 
 <h2>Data modelling</h2>
 <p>Two sources feed the pipeline: the tool's own history, which gives an event stream of 435 events across 97 job journeys, plus my hand-labelled record of all 80 applications with their real outcomes. <b>dbt</b> builds a staging layer over both, then three marts: an event log shaped for process mining, one fact table per listing, one per application. Sixteen tests cover uniqueness, accepted values plus referential integrity, so a malformed export fails the build instead of quietly skewing a chart.</p>
 <p>The same tables are also written as a <b>Delta Lake</b> medallion layout (bronze, silver, gold), which gives the project a storage format that would survive a move to a cluster.</p>
 
 <h2>Timestamps worth distrusting</h2>
-<p>The interesting data-quality problem is in the event times. A mailbox backfill imported old emails long after the fact, so those events arrived stamped with the moment they were ingested rather than the moment they happened. I parse the real date back out of each email, then label every event with the basis of its timestamp, so an analysis can ask only for the dates it should trust. <b>135 of the 435 events are dated that way</b>, which is a distinction worth keeping before quoting any duration.</p>
+<p>The interesting data-quality problem is in the event times. A mailbox backfill imported old emails long after the fact, so those events arrived stamped with the moment they were ingested rather than the moment they happened. The staging layer parses the real date back out of each email, then labels every event with the basis of its timestamp, so an analysis can ask only for the dates it should trust. <b>135 of the 435 events are dated that way</b>, which is a distinction worth keeping before quoting any duration.</p>
 
 <h2>Process mining</h2>
-<p>With <b>PM4Py</b> I discover the directly-follows process from the event log, then draw it with a custom renderer so the map carries both frequency and median duration on every path. Conformance checking against the intended lifecycle finds <b>90 of 97 journeys clean</b>, with 7 out of order, all of them traceable to the same backfill. The map makes one thing obvious that no table had: the heaviest path never reaches an application, because 32 journeys end in me dismissing the role a median of 4 days after shortlisting it.</p>
+<p><b>PM4Py</b> discovers the directly-follows process from the event log, then a custom renderer draws it so the map carries both frequency and median duration on every path. Conformance checking against the intended lifecycle finds <b>90 of 97 journeys clean</b>, with 7 out of order, all of them traceable to the same backfill. The map makes one thing obvious that no table had: the heaviest path never reaches an application, because 32 journeys end with the role dismissed by hand, a median of 4 days after it was shortlisted.</p>
 
 <h2>What the data said</h2>
 
 <figure class="p-figure fig"><img src="/img/jobsearch_reply_by_score.svg" width="720" height="410" alt="Horizontal bar chart. Applications scored as a top fit, 75 or above, 25 of them, replied 48% of the time and reached a conversation 20% of the time. More attainable applications, under 75, 11 of them, replied 91% of the time and reached a conversation 45% of the time." loading="lazy"><figcaption>Fit to me is not fit to them. The group that never replied had scored higher than the group that did.</figcaption></figure>
 
-<p><b>The roles I fitted best replied the least.</b> Splitting the 36 scored applications by fit score, the top band replied 48% of the time against 91% for the more attainable band. The group that never replied had the higher median score (86 against 76), a gap unlikely to be chance under a Mann-Whitney U test (p = 0.02). A high fit score flags a role that suits me, which tends to be the same role that many strong candidates chase.</p>
+<p><b>The roles I fitted best replied the least.</b> Splitting the 36 scored applications by fit score, the top band replied 48% of the time against 91% for the more attainable band. The group that never replied had the higher median score (86 against 76), a gap unlikely to be chance under a Mann-Whitney U test (p = 0.02). A high fit score flags a role that suits the candidate, which tends to be the same role that many strong candidates chase.</p>
 <p><b>The kind of role decides the outcome.</b> Across all 80 applications, graduate programmes and traineeships reached a first conversation 38% of the time (9 of 24), against 9% for roles advertised as a generic junior opening (4 of 46). By employer, consultancies converted 27% (8 of 30), well above scale-ups at 12% or large corporates at 10%. Who found the role barely moved the outcome.</p>
 <p><b>A reply, when it comes, comes fast.</b> On the applications with trustworthy dates, every reply worth having arrived within 9 days, at a median of 1 day (n = 5). That makes a long silence a quiet no, which is a reason to follow up at two weeks rather than wait a month.</p>
-<p>Each finding is written up with its mechanism, the change I would make, plus what the change is worth, because a finding nobody can act on is only trivia.</p>
+<p>Each finding is written up with its mechanism, the change it argues for, plus what that change is worth, because a finding nobody can act on is only trivia.</p>
 
 <h2>Making it reproducible</h2>
 <p>The data is personal, so none of it is in the repository. To keep the project runnable by anyone, a generator writes a <b>synthetic dataset</b> with the same shape as the real one, quirks included: the backfilled timestamps, the repeated automatic rejections, a case that reopens after a late email. The whole pipeline runs on it from a clean clone.</p>
@@ -84,7 +84,7 @@
     <div class="actions"><a class="btn primary small" href="https://github.com/Shreya-Sebastian/job-search-analytics">View code ↗</a></div>
   </aside>
 </div>
-<nav class="next" aria-label="More projects"><div class="container"><a href="/projects/homelab/"><span>← Previous</span><b>Home Lab</b></a><a class="right" href="/projects/tech-jobs-radar/"><span>Next →</span><b>Tech Jobs Radar</b></a></div></nav>
+<nav class="next" aria-label="More projects"><div class="container"><a href="/projects/homelab/"><span>← Previous</span><b>Home Lab</b></a><a class="right" href="/projects/domain-structured-propensity/"><span>Next →</span><b>Propensity models with reasons you can check</b></a></div></nav>
 
 </main>
 <footer><div class="container"><span>© 2026 Shreya Sebastian</span><span><a href="https://github.com/Shreya-Sebastian">GitHub</a><a href="https://www.linkedin.com/in/shreya-sebastian">LinkedIn</a><a href="/Shreya_Sebastian_CV.pdf">CV</a></span></div></footer>
